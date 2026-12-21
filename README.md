@@ -36,5 +36,5 @@ controlled fault, diagnose it and verify recovery. Keep personal notes and real
 practice outcomes separate from CI results. Use only disposable clusters and
 public-safe examples; never commit credentials, kubeconfigs or environment details.
 
-This repository currently contains this README and its cover illustration.
-Exercises and study folders will be added together later; it contains no exam dumps or claimed certifications.
+The schedule and daily routine are in the [study roadmap](ROADMAP.md).
+Exercises are added as each topic is studied. There are no exam dumps or claimed certifications here.
