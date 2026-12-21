@@ -1,5 +1,9 @@
 # k8s-yaml-zoo
 
+<p align="center">
+  <img src="assets/k8s-zoo-bw-containers.gif" alt="Animated monochrome Kubernetes zoo with Deployment, Pod, Secret and CronJob containers" width="900" />
+</p>
+
 A personal Kubernetes practice space for certification preparation, YAML exercises
 and troubleshooting. Start small, explain each manifest and verify cleanup.
 
@@ -32,5 +36,5 @@ controlled fault, diagnose it and verify recovery. Keep personal notes and real
 practice outcomes separate from CI results. Use only disposable clusters and
 public-safe examples; never commit credentials, kubeconfigs or environment details.
 
-This repository currently contains only this README. Exercises and folders will
-be added together later; it contains no exam dumps or claimed certifications.
+This repository currently contains this README and its cover illustration.
+Exercises and study folders will be added together later; it contains no exam dumps or claimed certifications.
