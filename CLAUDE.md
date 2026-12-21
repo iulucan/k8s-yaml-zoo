@@ -6,6 +6,9 @@ space; the plan is in [ROADMAP.md](ROADMAP.md).
 ## Repository rules
 
 - Repository content is in English. Talk with the owner in Turkish.
+- The exams are in English: keep Kubernetes and DevOps terms in their original
+  English form, and write lab, drill and mock task statements in English, exam
+  style. Explanations and feedback stay in Turkish.
 - Public repository: no employer, colleague or real infrastructure details,
   no credentials, no kubeconfigs, no exam dumps.
 - Flow: issue, branch, small commits, pull request, squash merge. The assistant
