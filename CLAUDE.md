@@ -30,13 +30,15 @@ space; the plan is in [ROADMAP.md](ROADMAP.md).
 
 ## Cluster safety
 
-- Practise only on disposable local `kind` clusters.
+- Practise only on disposable local Multipass VMs running a kubeadm cluster. No
+  container runtime on the host is used.
+- Name the VMs `k8s-<role>`. Run `multipass list` first and touch no other VM.
 - The training kubeconfig is `~/Desktop/DevOps/.kube/training-config`, outside every
-  repository. Run `source ~/Desktop/DevOps/.kube/env.sh` in a shell before any
-  `kubectl`, `helm` or `kind` command, and create clusters with that file set.
-  Never read from or write to the default `~/.kube/config`.
-- Before running anything, `kubectl config current-context` must print `kind-<name>`.
-  Also pass `--context kind-<name>` on every `kubectl` and `helm` command.
+  repository, with a single context named `training`. Run
+  `source ~/Desktop/DevOps/.kube/env.sh` in a shell before any `kubectl` or `helm`
+  command. Never read from or write to the default `~/.kube/config`.
+- Before running anything, `kubectl config current-context` must print `training`.
+  Also pass `--context training` on every `kubectl` and `helm` command.
 - Never commit a kubeconfig; it holds client keys.
 
 ## Practice modes
