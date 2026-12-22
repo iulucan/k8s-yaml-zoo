@@ -1,0 +1,9 @@
+# Never commit cluster credentials or local environment files
+.kube/
+kubeconfig*
+*.kubeconfig
+*-config.yaml.local
+.env
+.env.*
+*.pem
+*.key
