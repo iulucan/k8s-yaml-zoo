@@ -27,6 +27,20 @@ Target exams: CKAD in April 2027, CKA in July 2027. Latest date for both: Septem
 
 The baseline assessment may move time between topics. It does not move the exam targets.
 
+## Lab
+
+Disposable Multipass VMs running a kubeadm cluster, one node first.
+
+| VM | Role | vCPU | RAM | Disk | When |
+| --- | --- | --- | --- | --- | --- |
+| `k8s-cp1` | control plane, runs workloads | 2 | 3 GB | 20 GB | from the setup week |
+| `k8s-w1` | worker | 2 | 2 GB | 15 GB | when a topic needs it |
+| `k8s-w2` | worker | 2 | 2 GB | 15 GB | CKA phase |
+
+For the CKA upgrade practice the cluster is rebuilt one minor version behind the
+exam version. StorageClass, Ingress, Gateway API and Metrics Server are added with
+their topics. Setup and teardown steps are kept in `k8s-hands-on/lab-setup/`.
+
 ## A two-hour session
 
 | Minutes | Activity |
