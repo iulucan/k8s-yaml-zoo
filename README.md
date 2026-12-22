@@ -37,4 +37,4 @@ practice outcomes separate from CI results. Use only disposable clusters and
 public-safe examples; never commit credentials, kubeconfigs or environment details.
 
 The schedule and daily routine are in the [study roadmap](ROADMAP.md).
-Exercises are added as each topic is studied. There are no exam dumps or claimed certifications here.
+Practice notes live in [k8s-hands-on](k8s-hands-on/README.md), one folder per topic. There are no exam dumps or claimed certifications here.

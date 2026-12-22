@@ -37,5 +37,6 @@ Say plainly when a window is slipping.
 ## Recording
 
 - Tick an issue box only after the task was verified.
-- Keep notes under `ckad/<domain>/` or `cka/<domain>/`: the task, the solution
-  that worked and the mistake made. No copied exam or simulator questions.
+- Keep notes under `k8s-hands-on/<topic>/`, organised by topic and not by exam: the
+  task, the solution that worked and the mistake made. No copied exam or simulator
+  questions.
