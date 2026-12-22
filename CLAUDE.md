@@ -14,6 +14,11 @@ space; the plan is in [ROADMAP.md](ROADMAP.md).
 - Flow: issue, branch, small commits, pull request, squash merge. The assistant
   may open and merge pull requests so the owner can focus on studying.
 - Commit as `ggitechno@gmail.com`. No AI attribution lines.
+- Before every commit run `python3 scripts/check_public_content.py`. CI runs it with
+  `--history` on every pull request. It blocks unapproved addresses and e-mails, home
+  paths, credential markers and credential-style file names; findings show file and
+  line only. A private term list kept outside the repository can be passed with
+  `--terms-file`.
 - Other sessions work in this repository too. Before opening a PR, run `git fetch`,
   look at `origin/main` and the open pull requests, and rebase on `origin/main`.
 
