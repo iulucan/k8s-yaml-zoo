@@ -14,12 +14,30 @@ space; the plan is in [ROADMAP.md](ROADMAP.md).
 - Flow: issue, branch, small commits, pull request, squash merge. The assistant
   may open and merge pull requests so the owner can focus on studying.
 - Commit as `ggitechno@gmail.com`. No AI attribution lines.
+- Other sessions work in this repository too. Before opening a PR, run `git fetch`,
+  look at `origin/main` and the open pull requests, and rebase on `origin/main`.
+
+## Pacing
+
+- Go step by step: one small task or command at a time, then wait for the owner's
+  result before the next step.
+- The owner types the practice commands. The assistant explains what a command does
+  before it is run, reads the output with the owner and gives the next step.
+  Read-only verification by the assistant is fine.
+- Prefer short, hand-written manifests and one-line commands. No generated bulk
+  files, long scripts or several steps at once unless asked.
+- Reveal a solution only after an attempt, as in the lab mode below.
 
 ## Cluster safety
 
 - Practise only on disposable local `kind` clusters.
-- Pass `--context kind-<name>` on every `kubectl` and `helm` command. Never run
-  anything against another context.
+- The training kubeconfig is `~/Desktop/DevOps/.kube/training-config`, outside every
+  repository. Run `source ~/Desktop/DevOps/.kube/env.sh` in a shell before any
+  `kubectl`, `helm` or `kind` command, and create clusters with that file set.
+  Never read from or write to the default `~/.kube/config`.
+- Before running anything, `kubectl config current-context` must print `kind-<name>`.
+  Also pass `--context kind-<name>` on every `kubectl` and `helm` command.
+- Never commit a kubeconfig; it holds client keys.
 
 ## Practice modes
 
