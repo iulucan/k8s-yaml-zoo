@@ -1,0 +1,21 @@
+name: Public content check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Public content and commit identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Run the check tests
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - name: Check tracked files and commit metadata
+        run: python3 scripts/check_public_content.py --history
