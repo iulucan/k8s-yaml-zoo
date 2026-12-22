@@ -16,7 +16,7 @@ Target exams: CKAD in April 2027, CKA in July 2027. Latest date for both: Septem
 | 15 – 21 Mar | CKAD: observability and maintenance (15%) | #10 |
 | 22 Mar – 11 Apr | CKAD mock exams | #11 |
 | 12 – 18 Apr | **CKAD exam** | #12 |
-| 19 Apr – 9 May | CKA: architecture, installation, configuration (25%) | #13 |
+| 19 Apr – 9 May | CKA: architecture, installation, configuration (25%), including the kubeadm lab | #13, #35 |
 | 10 – 16 May | CKA: workloads and scheduling (15%) | #14 |
 | 17 – 23 May | CKA: services and networking (20%) | #15 |
 | 24 – 30 May | CKA: storage (10%) | #16 |
@@ -29,17 +29,17 @@ The baseline assessment may move time between topics. It does not move the exam 
 
 ## Lab
 
-Disposable Multipass VMs running a kubeadm cluster, one node first.
+Disposable clusters, one node first.
 
-| VM | Role | vCPU | RAM | Disk | When |
-| --- | --- | --- | --- | --- | --- |
-| `k8s-cp1` | control plane, runs workloads | 2 | 3 GB | 20 GB | from the setup week |
-| `k8s-w1` | worker | 2 | 2 GB | 15 GB | when a topic needs it |
-| `k8s-w2` | worker | 2 | 2 GB | 15 GB | CKA phase |
+| Phase | Tool | Cluster | Size | When |
+| --- | --- | --- | --- | --- |
+| CKAD | minikube, vfkit driver, profile `training` | one node, containerd, Calico | 2 vCPU, 3 GB RAM, 20 GB disk | from the setup week |
+| CKA | Multipass VMs with kubeadm | `k8s-cp1`, workers `k8s-w1` and `k8s-w2` when a topic needs them | 2 vCPU each, 2 to 3 GB RAM | from the CKA phase |
 
-For the CKA upgrade practice the cluster is rebuilt one minor version behind the
-exam version. StorageClass, Ingress, Gateway API and Metrics Server are added with
-their topics. Setup and teardown steps are kept in `k8s-hands-on/lab-setup/`.
+Kubernetes follows the exam version. For the CKA upgrade practice the cluster is
+rebuilt one minor version behind it. Ingress, Gateway API, StorageClass and Metrics
+Server are added with their topics. Setup and teardown steps are kept under
+`k8s-hands-on/`.
 
 ## A two-hour session
 
