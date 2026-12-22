@@ -26,6 +26,7 @@ space; the plan is in [ROADMAP.md](ROADMAP.md).
   Read-only verification by the assistant is fine.
 - Prefer short, hand-written manifests and one-line commands. No generated bulk
   files, long scripts or several steps at once unless asked.
+- Do not move to the next step before the previous result is verified.
 - Reveal a solution only after an attempt, as in the lab mode below.
 
 ## Cluster safety
@@ -38,8 +39,24 @@ space; the plan is in [ROADMAP.md](ROADMAP.md).
   `source ~/Desktop/DevOps/.kube/env.sh` in a shell before any `kubectl` or `helm`
   command. Never read from or write to the default `~/.kube/config`.
 - Before running anything, `kubectl config current-context` must print `training`.
-  Also pass `--context training` on every `kubectl` and `helm` command.
-- Never commit a kubeconfig; it holds client keys.
+  Also pass `--context training` to every `kubectl` command and
+  `--kube-context training` to every `helm` command.
+- Never commit a kubeconfig or any credential; kubeconfigs hold client keys.
+
+## Lab design
+
+- One node first (`k8s-cp1`); add workers only when a topic needs them. Keep the VMs
+  small and stop them when not studying, because the host runs other workloads.
+- Kubernetes follows the exam version (v1.37 at the last check). Recheck the current
+  exam version before booking each exam.
+- containerd 2.x with the systemd cgroup driver and swap off; verify each setting.
+- The pod CIDR is `10.244.0.0/16`. Before `kubeadm init` and before installing Calico,
+  confirm it overlaps no host network or VPN route, and that the Calico version
+  supports the installed Kubernetes version.
+- Add StorageClass, Ingress, Gateway API and Metrics Server only when their topic is
+  studied.
+- After every VM restart, verify the VM IP address, the API server certificates and
+  the kubeconfig connection.
 
 ## Practice modes
 
