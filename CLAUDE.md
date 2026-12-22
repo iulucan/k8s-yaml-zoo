@@ -31,31 +31,36 @@ space; the plan is in [ROADMAP.md](ROADMAP.md).
 
 ## Cluster safety
 
-- Practise only on disposable local Multipass VMs running a kubeadm cluster. No
-  container runtime on the host is used.
-- Name the VMs `k8s-<role>`. Run `multipass list` first and touch no other VM.
+- Practise only on disposable local clusters. CKAD phase: one minikube profile named
+  `training` (vfkit driver). CKA phase: Multipass VMs named `k8s-<role>` with kubeadm.
 - The training kubeconfig is `~/Desktop/DevOps/.kube/training-config`, outside every
   repository, with a single context named `training`. Run
-  `source ~/Desktop/DevOps/.kube/env.sh` in a shell before any `kubectl` or `helm`
-  command. Never read from or write to the default `~/.kube/config`.
+  `source ~/Desktop/DevOps/.kube/env.sh` in a shell before any `kubectl`, `helm`,
+  `minikube` or `multipass` command. Never read from or write to the default
+  `~/.kube/config`.
 - Before running anything, `kubectl config current-context` must print `training`.
   Also pass `--context training` to every `kubectl` command and
   `--kube-context training` to every `helm` command.
+- minikube: always pass `-p training`. Never use `--all` and never touch another profile.
+  Multipass: run `multipass list` first, touch only `k8s-*` VMs and never run a global
+  `multipass purge`.
+- Do not run `sudo` on the host. If a tool asks for a password, stop and tell the owner.
 - Never commit a kubeconfig or any credential; kubeconfigs hold client keys.
 
 ## Lab design
 
-- One node first (`k8s-cp1`); add workers only when a topic needs them. Keep the VMs
-  small and stop them when not studying, because the host runs other workloads.
-- Kubernetes follows the exam version (v1.37 at the last check). Recheck the current
-  exam version before booking each exam.
-- containerd 2.x with the systemd cgroup driver and swap off; verify each setting.
-- The pod CIDR is `10.244.0.0/16`. Before `kubeadm init` and before installing Calico,
-  confirm it overlaps no host network or VPN route, and that the Calico version
-  supports the installed Kubernetes version.
+- One node first; add workers only when a topic needs them. Keep the cluster small and
+  stop it when not studying, because the host runs other workloads.
+- Kubernetes follows the exam version (v1.37 at the last check); pin it explicitly and
+  recheck the current exam version before booking each exam.
+- containerd as the runtime. On kubeadm clusters use containerd 2.x with the systemd
+  cgroup driver and swap off, and verify each setting. On minikube, confirm the node
+  reports containerd.
+- Confirm the pod CIDR overlaps no host network or VPN route, and that the Calico
+  version supports the installed Kubernetes version.
 - Add StorageClass, Ingress, Gateway API and Metrics Server only when their topic is
   studied.
-- After every VM restart, verify the VM IP address, the API server certificates and
+- After every restart, verify the node IP address, the API server certificates and
   the kubeconfig connection.
 
 ## Practice modes
